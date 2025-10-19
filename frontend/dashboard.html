@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div style="max-width: 500px; margin: 50px auto; text-align: center;">
+        <h1>Dashboard</h1>
+        <p id="user-info"></p>
+        <button id="logout-btn" style="padding:10px 20px; cursor:pointer;">Logout</button>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        if (!getAccessToken()) logout();
+
+        async function loadProfile() {
+            try {
+                const res = await authFetch(`${API_URL}/profile`);
+                if (!res.ok) return logout();
+
+                const data = await res.json();
+                document.getElementById('user-info').textContent = `Logged in as: ${data.email}`;
+            } catch (err) {
+                console.error(err);
+                logout();
+            }
+        }
+
+        loadProfile();
+
+        document.getElementById('logout-btn').addEventListener('click', logout);
+    </script>
+</body>
+</html>
